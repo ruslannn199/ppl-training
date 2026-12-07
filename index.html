@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161e19">
+  <meta name="description" content="Трёхдневный план Pull / Legs / Push с рисунками техники и дополнительными упражнениями.">
+  <title>Тренировки · Pull / Legs / Push</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="exercises.js"></script>
+  <script defer src="diagrams.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Тренировки</a>
+      <a class="nav-extra" href="#extra">Дополнительно <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="split">PULL <b>·</b> LEGS <b>·</b> PUSH</p>
+        <h1 id="title">Тренировки<br>на 3 дня</h1>
+        <p class="hero-description">Программа из 15 упражнений с картинками, подходами и подсказками по технике.</p>
+        <a class="hero-action" href="#plan">К упражнениям <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit"></div>
+        <canvas id="hero-diagram" width="640" height="720"></canvas>
+      </div>
+    </section>
+
+    <section id="plan" class="section" aria-labelledby="plan-title">
+      <h2 id="plan-title">Выбери день</h2>
+      <nav class="day-tabs" aria-label="Дни тренировок">
+        <a class="day-tab" href="#pull" id="pull" data-day="pull" aria-current="true"><span>Pull</span><small>Спина и бицепс</small></a>
+        <a class="day-tab" href="#legs" id="legs" data-day="legs"><span>Legs</span><small>Ноги и ягодицы</small></a>
+        <a class="day-tab" href="#push" id="push" data-day="push"><span>Push</span><small>Грудь, плечи, трицепс</small></a>
+      </nav>
+      <div class="section-label">
+        <h3 id="day-title">Pull · Тяги</h3>
+        <span id="exercise-count" class="count"></span>
+      </div>
+      <div id="day-exercises" class="cards"></div>
+    </section>
+
+    <section id="extra" class="section extras" aria-labelledby="extra-title">
+      <div class="extra-heading">
+        <h2 id="extra-title">Если остались силы</h2>
+        <p>После основной части выбери 1–2 упражнения. Кисти можно добавить в соответствующий день.</p>
+      </div>
+      <div class="extra-tabs" role="group" aria-label="Фильтр дополнительных упражнений">
+        <button type="button" aria-pressed="true" data-filter="all">Все</button>
+        <button type="button" aria-pressed="false" data-filter="abs">Пресс и кор</button>
+        <button type="button" aria-pressed="false" data-filter="neck">Шея</button>
+        <button type="button" aria-pressed="false" data-filter="wrists">Кисти</button>
+      </div>
+      <div id="extra-exercises" class="cards"></div>
+    </section>
+    <noscript><p>Включи JavaScript, чтобы открыть упражнения и рисунки.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>Подходы и повторения основной программы перенесены с фото.</p>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/watch?v=vD-dEl7R2Bg" target="_blank" rel="noopener noreferrer">Разбор упражнений ↗</a>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="technique" aria-labelledby="technique-title">
+    <div class="dialog-body">
+      <button class="close" type="button" aria-label="Закрыть" autofocus>×</button>
+      <p class="detail-label" id="technique-tag"></p>
+      <h2 id="technique-title"></h2>
+      <p id="technique-meta"></p>
+      <div id="technique-art"></div>
+      <ol id="technique-steps"></ol>
+      <a id="technique-source" href="https://www.veteranshealthlibrary.va.gov/rehab/OccupationalTherapy/Neck/3%2C89949" target="_blank" rel="noopener noreferrer" hidden>Примеры изометрии шеи ↗</a>
+    </div>
+  </dialog>
+  <template id="exercise-template">
+    <article class="exercise">
+      <button type="button" class="exercise-image" aria-haspopup="dialog"></button>
+      <div class="exercise-info">
+        <div class="exercise-meta"><span class="exercise-tag"></span><span class="exercise-sets"></span></div>
+        <span class="exercise-title"></span>
+        <p class="exercise-cue"></p>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
