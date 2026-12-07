@@ -47,7 +47,10 @@ function openTechnique(exercise, trigger) {
     return item;
   });
   document.querySelector("#technique-steps").replaceChildren(...steps);
-  document.querySelector("#technique-source").hidden = exercise.id !== "neck";
+  const source = document.querySelector("#technique-source");
+  source.hidden = !exercise.source;
+  if (exercise.source) source.href = exercise.source;
+  else source.removeAttribute("href");
   dialog.showModal();
   dialog.scrollTop = 0;
 }

@@ -52,7 +52,7 @@ function painter(ctx, colors) {
     ], fill, colors.outline);
   }
 
-  function person({ hip, shoulder, head, legs = [], arms = [], face = 1 }) {
+  function person({ hip, shoulder, head, legs = [], arms = [], face = 1, headAngle = 0 }) {
     function leg([knee, ankle, toe], far) {
       const pelvis = far ? [hip[0] - 4, hip[1] + 1] : hip;
       const skin = far ? colors.shade : colors.skin;
@@ -82,6 +82,10 @@ function painter(ctx, colors) {
     limb(head, shoulder, 3.8, 5, colors.skin);
     limb(hip, shoulder, 7.8, 10.1, colors.shirt);
     oval(shoulder[0], shoulder[1], 6.4, 6, colors.shirt);
+    ctx.save();
+    ctx.translate(...head);
+    ctx.rotate(headAngle);
+    ctx.translate(-head[0], -head[1]);
     oval(head[0], head[1], 7.5, 9.3, colors.skin, colors.outline, .15 * face);
     if (face) {
       polygon([[head[0] + 6 * face, head[1] - 2], [head[0] + 9 * face, head[1] + 1], [head[0] + 6 * face, head[1] + 3]], colors.skin);
@@ -94,6 +98,7 @@ function painter(ctx, colors) {
     ctx.ellipse(head[0] - face * .7, head[1] - 2, 7.5, 8, .17 * face, Math.PI, Math.PI * 2);
     ctx.fillStyle = colors.outline;
     ctx.fill();
+    ctx.restore();
     if (arms[0]) arm(arms[0], false);
   }
 
@@ -345,54 +350,77 @@ const exerciseDiagrams = {
     if (end) d.arrow([[88, 14], [114, 12]]);
   },
 
-  crunch(d, end) {
-    d.pad([[30, 124], [142, 124]]);
+  cablecrunch(d, end) {
+    const hands = end ? [66, 83] : [77, 41];
+    d.rail([[27, 124], [27, 21], [40, 21]]);
+    d.roller(40, 21);
+    d.cable([40, 21], [hands[0] - 8, hands[1] - 7], hands);
+    d.pad([[64, 124], [122, 124]]);
     d.person({
-      hip: [84, 114], shoulder: end ? [61, 98] : [57, 112], head: end ? [48, 89] : [42, 109], face: 1,
-      legs: [[[107, 88], [117, 118], [131, 123]], [[101, 87], [110, 118], [124, 123]]],
-      arms: end ? [[[76, 100], [67, 92]]] : [[[75, 112], [65, 105]]]
+      hip: [95, 92], shoulder: end ? [70, 79] : [87, 60],
+      head: end ? [57, 84] : [80, 46], face: -1, headAngle: end ? -.62 : 0,
+      legs: [[[77, 118], [117, 119], [129, 124]], [[72, 118], [109, 120], [121, 124]]],
+      arms: end ? [[[73, 101], hands], [[61, 99], [60, 83]]] :
+        [[[68, 61], hands], [[62, 60], [72, 40]]]
     });
-    if (end) d.arrow([[33, 108], [35, 92], [43, 78]]);
+    if (end) d.arrow([[95, 54], [82, 61], [75, 70]]);
   },
 
-  side(d, end) {
-    d.pad([[25, 124], [148, 124]]);
+  cablerotation(d, end) {
+    const hands = end ? [133, 63] : [49, 63];
+    d.rail([[27, 124], [27, 35]]);
+    d.roller(27, 61);
+    d.cable([27, 61], hands);
     d.person({
-      hip: end ? [86, 96] : [86, 113], shoulder: [57, 82], head: [43, 73], face: -1,
-      legs: [[[109, end ? 105 : 116], [134, 116], [139, 123]], [[109, end ? 110 : 120], [132, 118], [137, 124]]],
-      arms: [[[56, 119], [36, 119]], [[72, 84], [81, end ? 91 : 104]]]
+      hip: [88, 88], shoulder: end ? [95, 60] : [86, 60],
+      head: end ? [97, 44] : [83, 44], face: end ? 1 : -1,
+      legs: [[[105, 104], [113, 120], [122, 124]], [[75, 104], [70, 120], [59, 124]]],
+      arms: end ? [[[113, 69], hands], [[111, 63], [129, 61]]] :
+        [[[66, 69], hands], [[60, 63], [50, 61]]]
     });
-    if (end) d.arrow([[89, 115], [89, 106]]);
+    if (end) d.arrow([[53, 78], [70, 92], [101, 95], [124, 81]]);
   },
 
-  deadbug(d, end) {
-    d.pad([[26, 124], [149, 124]]);
+  pallof(d, end) {
+    const hands = end ? [114, 81] : [95, 66];
+    d.rail([[27, 124], [27, 27]]);
+    d.roller(27, 52);
+    d.cable([27, 52], hands);
     d.person({
-      hip: [88, 112], shoulder: [60, 112], head: [43, 109], face: 1,
-      legs: end ? [[[115, 102], [138, 104], [142, 99]], [[90, 84], [112, 85], [115, 79]]] :
-        [[[94, 84], [117, 84], [120, 78]], [[86, 82], [109, 82], [111, 75]]],
-      arms: end ? [[[44, 97], [29, 91]], [[64, 91], [66, 76]]] :
-        [[[59, 92], [58, 73]], [[65, 92], [66, 75]]]
+      hip: [84, 87], shoulder: [85, 60], head: [87, 44],
+      legs: [[[99, 103], [103, 120], [114, 125]], [[76, 104], [70, 119], [81, 123]]],
+      arms: end ? [[[101, 71], hands], [[101, 65], [114, 76]]] :
+        [[[78, 80], hands], [[82, 76], [94, 62]]]
     });
-    if (end) {
-      d.arrow([[44, 80], [25, 80]]);
-      d.arrow([[116, 94], [141, 94]]);
-    }
+    if (end) d.arrow([[112, 62], [127, 74]]);
   },
 
-  neck(d, end) {
-    const head = [84, 45];
-    d.person({
-      hip: [84, 124], shoulder: [84, 78], head, face: end ? 0 : 1,
-      arms: end ? [[[111, 72], [92, 43]], [[63, 106], [72, 123]]] :
-        [[[112, 68], [92, 42]], [[72, 106], [77, 123]]]
-    });
-    d.arrow(end ? [[107, 30], [96, 30]] : [[94, 29], [107, 29]]);
-  },
-
+  neckflexion(d, end) { neckDiagram(d, end, false); },
+  neckextension(d, end) { neckDiagram(d, end, true); },
   wristcurl(d, end) { wristDiagram(d, end, false); },
   wristextend(d, end) { wristDiagram(d, end, true); }
 };
+
+function neckDiagram(d, end, faceDown) {
+  const head = faceDown ? (end ? [132, 79] : [130, 89]) : (end ? [126, 67] : [132, 79]);
+  const headAngle = faceDown ? (end ? 1.57 : 2.12) : (end ? -2.13 : -1.57);
+  const diskAngle = faceDown ? (end ? 0 : .55) : (end ? -.54 : 0);
+  const diskX = head[0] + Math.sin(diskAngle) * 11;
+  const diskY = head[1] - Math.cos(diskAngle) * 11;
+  const hands = [diskX - Math.cos(diskAngle) * 7, diskY - Math.sin(diskAngle) * 7];
+  d.rail([[31, 124], [44, 124], [44, 91], [104, 91], [104, 124], [115, 124]]);
+  d.pad([[26, 89], [113, 89]]);
+  d.person({
+    hip: [66, 79], shoulder: [112, 79], head, headAngle,
+    legs: faceDown ? [[[44, 79], [20, 79], [17, 86]], [[43, 76], [23, 76], [20, 83]]] :
+      [[[45, 70], [23, 83], [17, 86]], [[46, 74], [26, 84], [21, 86]]],
+    arms: [[[101, 57], hands], [[104, 52], [diskX - 1, diskY - 2]]]
+  });
+  d.oval(diskX, diskY + 1.6, 9.3, 2.4, diagramPalette.shoe, diagramPalette.outline, diskAngle);
+  d.oval(diskX, diskY - 1, 10.2, 2.8, diagramPalette.plate, diagramPalette.outline, diskAngle);
+  d.oval(hands[0], hands[1], 2.6, 2.4, diagramPalette.skin, diagramPalette.outline);
+  if (end) d.arrow(faceDown ? [[149, 103], [153, 87], [151, 74]] : [[150, 88], [148, 72], [139, 63]]);
+}
 
 function wristDiagram(d, end, backOfHandUp) {
   const grip = end ? [120, 68] : [119, 99];
