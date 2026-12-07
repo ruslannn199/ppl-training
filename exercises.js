@@ -177,7 +177,6 @@ const extras = [
   {
     id: "neckflexion", group: "neck", name: "Сгибание шеи лёжа", tag: "Шея · Neck flexion", sets: "1–2 × 10–15",
     phases: ["Голова в нейтрали", "Подбородок к груди"],
-    source: "https://hawkesphysiotherapy.co.uk/exercise/weighted-neck-flexions/",
     steps: [
       "Ляг на спину на горизонтальную скамью. Плечи оставь на опоре, голову держи за краем на линии корпуса.",
       "Плавно приблизь подбородок к груди и вернись до нейтрального положения. Плечи оставь на скамье.",
@@ -188,7 +187,6 @@ const extras = [
   {
     id: "neckextension", group: "neck", name: "Разгибание шеи лёжа", tag: "Шея · Neck extension", sets: "1–2 × 10–15",
     phases: ["Подбородок опущен", "Голова в нейтрали"],
-    source: "https://www.ilyadays.com/fitness/exercises/neck-extension",
     steps: [
       "Ляг на живот на горизонтальную скамью. Грудь оставь на опоре, голову держи за краем и слегка опусти подбородок.",
       "Плавно подними голову до линии корпуса и медленно опусти обратно.",

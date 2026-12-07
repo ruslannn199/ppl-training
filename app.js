@@ -6,6 +6,7 @@ const dayContainer = document.querySelector("#day-exercises");
 const extraContainer = document.querySelector("#extra-exercises");
 const dayLinks = [...document.querySelectorAll("[data-day]")];
 const filterButtons = [...document.querySelectorAll("[data-filter]")];
+const backToTop = document.querySelector("#back-to-top");
 let selectedDay;
 let previousTrigger;
 
@@ -47,10 +48,7 @@ function openTechnique(exercise, trigger) {
     return item;
   });
   document.querySelector("#technique-steps").replaceChildren(...steps);
-  const source = document.querySelector("#technique-source");
-  source.hidden = !exercise.source;
-  if (exercise.source) source.href = exercise.source;
-  else source.removeAttribute("href");
+  showMuscles(exercise.id);
   dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -58,7 +56,7 @@ function openTechnique(exercise, trigger) {
 function exerciseCard(exercise) {
   const card = template.content.cloneNode(true);
   const image = card.querySelector(".exercise-image");
-  image.setAttribute("aria-label", `Смотреть технику · ${exercise.name}`);
+  image.setAttribute("aria-label", `Техника и мышцы · ${exercise.name}`);
   image.append(posesFor(exercise));
   image.addEventListener("click", () => openTechnique(exercise, image));
   card.querySelector(".exercise-tag").textContent = exercise.tag;
@@ -121,6 +119,21 @@ dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener("close", () => previousTrigger?.focus({ preventScroll: true }));
+dialog.querySelector(".muscle-jump").addEventListener("click", () => {
+  const heading = dialog.querySelector("#muscles-heading");
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: "start" });
+});
+
+const topbar = document.querySelector(".topbar");
+const topbarObserver = new IntersectionObserver(([entry]) => {
+  backToTop.hidden = entry.isIntersecting;
+});
+topbarObserver.observe(topbar);
+backToTop.addEventListener("click", () => {
+  topbar.querySelector(".brand").focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
+});
 
 drawHero(document.querySelector("#hero-diagram"));
 showDayFromHash("pull");

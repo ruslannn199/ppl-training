@@ -7,10 +7,11 @@
   <meta name="description" content="Трёхдневный план Pull / Legs / Push с рисунками техники и дополнительными упражнениями.">
   <title>Тренировки · Pull / Legs / Push</title>
   <link rel="icon" href="icon.png" type="image/png">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="exercises.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="exercises.js?v=4"></script>
   <script defer src="diagrams.js?v=3"></script>
-  <script defer src="app.js?v=2"></script>
+  <script defer src="muscles.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
   <header class="topbar" id="top">
@@ -65,24 +66,33 @@
   </main>
 
   <footer class="footer">
-    <div class="shell footer-inner">
-      <p>Подходы и повторения основной программы перенесены с фото.</p>
-      <div class="footer-links">
-        <a href="https://www.youtube.com/watch?v=vD-dEl7R2Bg" target="_blank" rel="noopener noreferrer">Разбор упражнений ↗</a>
-        <a href="#top">Наверх ↑</a>
-      </div>
-    </div>
+    <p class="shell footer-note">Подходы и повторения основной программы перенесены с фото.</p>
   </footer>
+  <button id="back-to-top" type="button" aria-label="Наверх" title="Наверх" hidden>↑</button>
 
   <dialog id="technique" aria-labelledby="technique-title">
     <div class="dialog-body">
-      <button class="close" type="button" aria-label="Закрыть" autofocus>×</button>
+      <div class="dialog-controls">
+        <button class="close" type="button" aria-label="Закрыть" autofocus>×</button>
+      </div>
       <p class="detail-label" id="technique-tag"></p>
       <h2 id="technique-title"></h2>
       <p id="technique-meta"></p>
-      <div id="technique-art"></div>
-      <ol id="technique-steps"></ol>
-      <a id="technique-source" target="_blank" rel="noopener noreferrer" hidden>Разбор упражнения ↗</a>
+      <div class="dialog-content">
+        <section aria-labelledby="technique-heading">
+          <div class="technique-heading-row">
+            <h3 id="technique-heading">Техника</h3>
+            <button type="button" class="muscle-jump">К мышцам ↓</button>
+          </div>
+          <div id="technique-art"></div>
+          <ol id="technique-steps"></ol>
+        </section>
+        <section aria-labelledby="muscles-heading">
+          <h3 id="muscles-heading" tabindex="-1">Какие мышцы работают</h3>
+          <div id="muscle-art"></div>
+          <div id="muscle-legend"></div>
+        </section>
+      </div>
     </div>
   </dialog>
   <template id="exercise-template">
