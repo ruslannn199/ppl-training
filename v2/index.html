@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#25372a">
+  <meta name="description" content="Full Body на три дня и Pull / Legs / Push на шесть дней с локальным дневником тренировок.">
+  <title>Тренировки · План и дневник</title>
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="../diagrams.js?v=3"></script>
+  <script defer src="../muscles.js?v=4"></script>
+  <script defer src="./program.js"></script>
+  <script defer src="./illustrations.js"></script>
+  <script defer src="./storage.js"></script>
+  <script defer src="./journal.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#plan"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Тренировки</a>
+      <a class="first-version" href="../">К первой версии ↗</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="storage-warning" class="notice warning" role="status" hidden>Хранилище браузера недоступно. Экспортируй записи, прежде чем закрыть страницу.</p>
+    <section id="plan" class="view" aria-labelledby="plan-heading">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1 id="plan-heading">План тренировок</h1>
+          <div class="week-stats" aria-label="Объём выбранной программы">
+            <span><strong id="weekly-total">48</strong> подходов в неделю</span>
+            <span><strong id="weekly-abs">6</strong> на пресс</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><canvas id="hero-diagram" width="640" height="720"></canvas></div>
+      </section>
+
+      <div class="program-switch" role="group" aria-label="Режим тренировок">
+        <button type="button" data-mode="full"><strong>3 дня</strong><span>Full Body</span></button>
+        <button type="button" data-mode="ppl"><strong>6 дней</strong><span>Pull / Legs / Push</span></button>
+      </div>
+      <nav id="day-nav" class="days" aria-label="Дни выбранной программы"></nav>
+
+      <section aria-labelledby="day-heading">
+        <div class="section-heading day-heading">
+          <div><p id="day-weekday" class="overline"></p><h2 id="day-heading"></h2></div>
+          <p id="day-volume" class="muted"></p>
+        </div>
+        <button type="button" id="start" class="primary start-workout">Начать тренировку</button>
+        <p id="day-note" class="muted" hidden></p>
+        <div id="exercise-list" class="exercise-list"></div>
+      </section>
+
+      <details class="fold" id="plan-settings">
+        <summary>Прогрессия и недельный объём</summary>
+        <div class="fold-body guidance">
+          <h3>Двойная прогрессия</h3>
+          <p>Сохраняй вес и постепенно добавляй повторы внутри диапазона. Когда все рабочие подходы достигнут верхней границы с чистой техникой и запасом, попробуй минимальный доступный шаг веса.</p>
+          <p class="example">Жим штанги на наклонной скамье, 3 × 6–10<br>8 / 8 / 7 → 9 / 8 / 8 → 10 / 9 / 9 → 10 / 10 / 10</p>
+          <ul>
+            <li>Базовые упражнения — 2–3 повтора в запасе, отдых 2–3 минуты.</li>
+            <li>Изолирующие — 1–3 повтора в запасе, отдых 60–120 секунд.</li>
+            <li>Разминочные подходы идут отдельно от рабочих.</li>
+          </ul>
+          <h3>Дополнительные подходы</h3>
+          <p>Если восстановление хорошее и прогресс замедлился, добавь один подход к приоритетному упражнению. Следи за самочувствием и результатом перед следующей прибавкой.</p>
+          <label class="inline-field"><input type="checkbox" id="abs-volume"> 8 подходов на пресс в неделю</label>
+          <p class="muted">Добавляет по одному подходу скручиваний на блоке в оба дня с этим упражнением.</p>
+          <div id="priority-volume" class="priority-list"></div>
+        </div>
+      </details>
+
+      <details class="fold" id="extra-section">
+        <summary>Дополнительные упражнения</summary>
+        <div class="fold-body">
+          <p class="muted">Выбери упражнение по самочувствию. Его можно вручную добавить в активную тренировку.</p>
+          <div id="extra-list"></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="diary" class="view" aria-labelledby="diary-heading" hidden>
+      <h1 id="diary-heading" class="page-title">Дневник</h1>
+      <div class="panel">
+        <h2>Рабочие веса</h2>
+        <p class="muted">Введи начальные значения или обнови любой вес вручную.</p>
+        <form id="preset-form" class="form-grid">
+          <label class="wide">Упражнение <select id="preset-exercise"></select></label>
+          <label>Вес, кг <input id="preset-weight" inputmode="decimal" maxlength="12" placeholder="—"></label>
+          <label>Как записан вес <select id="preset-basis"></select></label>
+          <button type="submit" class="primary wide">Сохранить вес</button>
+          <p id="preset-status" class="form-status wide" role="status"></p>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Прогресс рабочих весов</h2>
+        <div class="form-grid">
+          <label>Упражнение <select id="trend-exercise"></select></label>
+          <label>Как записан вес <select id="trend-basis"></select></label>
+        </div>
+        <div id="weight-chart"></div>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>История тренировок</h2><label class="sr-only" for="history-mode">Фильтр истории</label><select id="history-mode"><option value="">Все режимы</option><option value="full">3 дня</option><option value="ppl">6 дней</option></select></div>
+        <div id="history-list"></div>
+        <div class="backup-actions">
+          <button type="button" id="export" class="secondary">Экспорт JSON</button>
+          <button type="button" id="import" class="secondary">Импорт JSON</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+        <p class="muted">Файл содержит тренировки, рабочие веса и замеры. Импорт добавляет записи в этот браузер.</p>
+        <p id="backup-status" class="form-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="measurements" class="view" aria-labelledby="measure-heading" hidden>
+      <h1 id="measure-heading" class="page-title">Замеры</h1>
+      <div class="panel">
+        <h2>Динамика</h2>
+        <p id="week-average" class="muted"></p>
+        <label class="stack-label">Показатель <select id="measure-indicator"></select></label>
+        <div id="measure-chart"></div>
+      </div>
+      <div class="panel">
+        <h2>Записать замеры</h2>
+        <form id="measure-form" class="form-grid">
+          <label class="wide">Дата <input type="date" id="measure-date" required></label>
+          <div id="measure-fields" class="form-fields wide"></div>
+          <button type="submit" class="primary wide">Сохранить замеры</button>
+          <p id="measure-status" class="form-status wide" role="status"></p>
+        </form>
+        <details id="measurement-records"><summary>Прошлые замеры</summary><div id="measure-list"></div></details>
+      </div>
+    </section>
+
+    <noscript><p>Для дневника и схем упражнений нужен JavaScript.</p></noscript>
+  </main>
+
+  <div class="bottom">
+    <section id="session-bar" class="session-bar shell" aria-label="Активная тренировка" hidden>
+      <div class="session-progress">
+        <span id="session-count"></span>
+        <progress id="session-progress" aria-label="Выполнено рабочих подходов" value="0" max="1"></progress>
+      </div>
+      <div id="rest-clock" class="rest-clock" hidden>
+        <time id="clock-value"></time>
+        <button type="button" id="stop-clock" class="ghost">Сброс</button>
+      </div>
+      <button type="button" id="session-action" class="primary"></button>
+    </section>
+    <nav class="bottom-nav shell" aria-label="Разделы сайта">
+      <a href="#plan" data-view="plan">План</a>
+      <a href="#diary" data-view="diary">Дневник</a>
+      <a href="#measurements" data-view="measurements">Замеры</a>
+    </nav>
+  </div>
+
+  <dialog id="detail" aria-labelledby="detail-heading">
+    <div class="dialog-body">
+      <div class="dialog-controls"><form method="dialog"><button class="close" type="submit" aria-label="Закрыть" autofocus>×</button></form></div>
+      <p id="detail-tag" class="overline"></p>
+      <h2 id="detail-heading"></h2>
+      <p id="detail-meta" class="muted"></p>
+      <div class="dialog-columns">
+        <section>
+          <div id="detail-poses"></div>
+          <h3>Техника</h3>
+          <ol id="detail-steps"></ol>
+          <dl id="detail-notes"></dl>
+        </section>
+        <section>
+          <h3>Какие мышцы работают</h3>
+          <div id="muscle-art"></div>
+          <div id="muscle-legend"></div>
+          <form id="detail-weight-form" class="form-grid">
+            <label>Рабочий вес, кг <input id="detail-weight" inputmode="decimal" maxlength="12" placeholder="—"></label>
+            <label>Как записан вес <select id="detail-basis"></select></label>
+            <button type="submit" class="secondary wide">Сохранить вес</button>
+            <p id="detail-status" class="form-status wide" role="status"></p>
+          </form>
+          <button type="button" id="add-extra" class="primary" hidden>Добавить к тренировке</button>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="finish-dialog" aria-labelledby="finish-heading">
+    <div class="dialog-body">
+      <h2 id="finish-heading">Завершить тренировку?</h2>
+      <p id="finish-note"></p>
+      <form method="dialog" class="actions">
+        <button value="cancel" class="secondary" autofocus>Продолжить</button>
+        <button value="save" id="finish-confirm" class="primary">Сохранить</button>
+      </form>
+    </div>
+  </dialog>
+  <p id="announcements" class="sr-only" role="status"></p>
+</body>
+</html>
